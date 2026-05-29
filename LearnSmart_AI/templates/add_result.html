@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Add Test Result – LearnSmart AI{% endblock %}
+{% block content %}
+<div class="form-page">
+  <h1>Add Test Result</h1>
+  <form method="POST" class="smart-form">
+    <div class="form-group">
+      <label>Student</label>
+      <select name="student_id" required>
+        <option value="">Select Student</option>
+        {% for s in students %}
+        <option value="{{ s['id'] }}">{{ s['name'] }} ({{ s['grade'] }})</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Topic</label>
+      <select name="topic" required>
+        <option value="">Select Topic</option>
+        {% set all_topics = ['Algebra','Geometry','Trigonometry','Statistics','Physics','Chemistry'] %}
+        {% for t in all_topics %}
+        <option value="{{ t }}">{{ t }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Marks Obtained</label>
+        <input type="number" name="marks_obtained" step="0.1" min="0" required placeholder="e.g. 7.5"/>
+      </div>
+      <div class="form-group">
+        <label>Total Marks</label>
+        <input type="number" name="total_marks" step="0.1" min="1" value="10" required/>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Test Date</label>
+      <input type="date" name="test_date" required/>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Result</button>
+    <a href="{{ url_for('students') }}" class="btn btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

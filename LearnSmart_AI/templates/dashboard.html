@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – {{ student['name'] }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div>
+    <h1>{{ student['name'] }}'s Dashboard</h1>
+    <span class="badge badge-blue">{{ student['grade'] }}</span>
+  </div>
+  <div class="header-actions">
+    <a href="{{ url_for('ml_analysis', student_id=student['id']) }}" class="btn btn-outline">ML Analysis</a>
+    <a href="{{ url_for('add_result') }}" class="btn btn-primary">+ Add Result</a>
+  </div>
+</div>
+
+<!-- Topic Accuracy Cards -->
+<h2 class="section-title">Topic Performance</h2>
+<div class="accuracy-grid">
+  {% for topic, info in topic_accuracies.items() %}
+  <div class="accuracy-card level-{{ info['level']|lower }}">
+    <h3>{{ topic }}</h3>
+    <div class="accuracy-ring">
+      <span class="accuracy-number">{{ info['accuracy'] }}%</span>
+    </div>
+    <span class="level-badge level-{{ info['level']|lower }}">{{ info['level'] }}</span>
+    <p class="attempts">{{ info['attempts'] }} attempts</p>
+  </div>
+  {% else %}
+  <p class="empty-state">No test results yet.</p>
+  {% endfor %}
+</div>
+
+<!-- Bar Chart -->
+<div class="chart-section">
+  <h2 class="section-title">Accuracy Chart</h2>
+  <canvas id="topicChart" height="80"></canvas>
+</div>
+
+<!-- Recommendations -->
+{% if recommendations %}
+<h2 class="section-title">📋 Recommended Practice Questions</h2>
+{% for topic, rec in recommendations.items() %}
+<div class="recommendation-block">
+  <div class="rec-header level-{{ rec['level']|lower }}">
+    <h3>{{ topic }}</h3>
+    <span class="level-badge level-{{ rec['level']|lower }}">{{ rec['level'] }}</span>
+  </div>
+  <div class="questions-list">
+    {% for q in rec['questions'] %}
+    <div class="question-card diff-{{ q['difficulty']|lower }}">
+      <div class="q-header">
+        <span class="diff-badge diff-{{ q['difficulty']|lower }}">{{ q['difficulty'] }}</span>
+        <span class="q-number">Q{{ loop.index }}</span>
+      </div>
+      <p class="q-text">{{ q['question'] }}</p>
+      <details class="q-answer">
+        <summary>Show Answer</summary>
+        <p>{{ q['answer'] }}</p>
+      </details>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endfor %}
+{% else %}
+<div class="empty-state success">
+  <h3>🎉 Great Performance!</h3>
+  <p>No weak topics detected. Keep up the excellent work!</p>
+</div>
+{% endif %}
+
+<!-- Recent Results Table -->
+<h2 class="section-title">Recent Test Results</h2>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Date</th><th>Topic</th><th>Marks</th><th>Total</th><th>Accuracy</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in results[:15] %}
+      <tr>
+        <td>{{ r['test_date'] }}</td>
+        <td>{{ r['topic'] }}</td>
+        <td>{{ r['marks_obtained'] }}</td>
+        <td>{{ r['total_marks'] }}</td>
+        <td>
+          {% set acc = (r['marks_obtained'] / r['total_marks'] * 100)|round(1) %}
+          <span class="acc-pill {% if acc < 60 %}red{% elif acc < 80 %}orange{% else %}green{% endif %}">
+            {{ acc }}%
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const topicData = {{ topic_accuracies | tojson }};
+  renderTopicChart('topicChart', topicData);
+</script>
+{% endblock %}

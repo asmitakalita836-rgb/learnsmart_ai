@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}LearnSmart AI – Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="hero-text">
+    <h1>Intelligent Practice<br>Recommendation System</h1>
+    <p>LearnSmart AI analyses past test performance and dynamically
+       suggests practice questions from weak areas — personalising
+       learning for every student.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('students') }}" class="btn btn-primary">View Students</a>
+      <a href="{{ url_for('add_student') }}" class="btn btn-outline">Add Student</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="stat-cards">
+      <div class="stat-card red">
+        <span class="stat-icon">⚠️</span>
+        <div>
+          <h3>&lt; 60%</h3>
+          <p>Weak Topic</p>
+          <small>5 Easy · 3 Medium · 2 Hard</small>
+        </div>
+      </div>
+      <div class="stat-card orange">
+        <span class="stat-icon">📈</span>
+        <div>
+          <h3>60–80%</h3>
+          <p>Moderate Topic</p>
+          <small>2 Easy · 3 Medium · 2 Hard</small>
+        </div>
+      </div>
+      <div class="stat-card green">
+        <span class="stat-icon">✅</span>
+        <div>
+          <h3>&gt; 80%</h3>
+          <p>Strong Topic</p>
+          <small>Keep it up!</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <h2>How It Works</h2>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📊</div>
+      <h3>Data Analysis</h3>
+      <p>Collects and processes past test scores using Pandas and NumPy.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>ML Detection</h3>
+      <p>Random Forest classifies weak, moderate, and strong topics per student.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🎯</div>
+      <h3>Smart Recommendations</h3>
+      <p>Rule-based engine assigns difficulty-weighted questions from the question bank.</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📉</div>
+      <h3>Visual Reports</h3>
+      <p>Matplotlib & Seaborn charts give at-a-glance performance insights.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

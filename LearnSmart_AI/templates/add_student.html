@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Add Student – LearnSmart AI{% endblock %}
+{% block content %}
+<div class="form-page">
+  <h1>Add New Student</h1>
+  <form method="POST" class="smart-form">
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" name="name" required placeholder="e.g. Aarav Sharma"/>
+    </div>
+    <div class="form-group">
+      <label>Grade</label>
+      <select name="grade" required>
+        <option value="">Select Grade</option>
+        {% for g in ['Grade 9','Grade 10','Grade 11','Grade 12'] %}
+        <option value="{{ g }}">{{ g }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Email (optional)</label>
+      <input type="email" name="email" placeholder="student@example.com"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Add Student</button>
+    <a href="{{ url_for('students') }}" class="btn btn-outline">Cancel</a>
+  </form>
+</div>
+{% endblock %}

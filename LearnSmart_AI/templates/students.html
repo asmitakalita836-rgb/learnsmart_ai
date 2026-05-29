@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Students – LearnSmart AI{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>Students</h1>
+  <a href="{{ url_for('add_student') }}" class="btn btn-primary">+ Add Student</a>
+</div>
+
+<div class="card-grid">
+  {% for student in students %}
+  <div class="student-card">
+    <div class="student-avatar">{{ student['name'][0] }}</div>
+    <h3>{{ student['name'] }}</h3>
+    <p class="badge badge-blue">{{ student['grade'] }}</p>
+    <p class="student-email">{{ student['email'] }}</p>
+    <div class="student-actions">
+      <a href="{{ url_for('dashboard', student_id=student['id']) }}" class="btn btn-primary btn-sm">Dashboard</a>
+      <a href="{{ url_for('ml_analysis', student_id=student['id']) }}" class="btn btn-outline btn-sm">ML Analysis</a>
+    </div>
+  </div>
+  {% else %}
+  <p class="empty-state">No students yet. <a href="{{ url_for('add_student') }}">Add the first one →</a></p>
+  {% endfor %}
+</div>
+{% endblock %}

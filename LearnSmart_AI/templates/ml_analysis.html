@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}ML Analysis – Student {{ student_id }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1>🤖 ML Analysis — Student #{{ student_id }}</h1>
+  <a href="{{ url_for('dashboard', student_id=student_id) }}" class="btn btn-outline">← Dashboard</a>
+</div>
+
+{% if analysis.error %}
+<div class="alert alert-error">{{ analysis.error }}</div>
+{% else %}
+
+<!-- Model Metrics -->
+<h2 class="section-title">Random Forest Evaluation Metrics</h2>
+<div class="metrics-grid">
+  {% for metric, value in analysis.metrics.items() %}
+  <div class="metric-card">
+    <h3>{{ metric.replace('_', ' ').title() }}</h3>
+    <div class="metric-value">{{ value }}%</div>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- ML Predictions -->
+<h2 class="section-title">Predicted Performance Levels (ML)</h2>
+<div class="accuracy-grid">
+  {% for topic, pred in analysis.predictions.items() %}
+  <div class="accuracy-card level-{{ pred['predicted_level']|lower }}">
+    <h3>{{ topic }}</h3>
+    <p class="accuracy-number">{{ pred['accuracy'] }}%</p>
+    <span class="level-badge level-{{ pred['predicted_level']|lower }}">
+      {{ pred['predicted_level'] }}
+    </span>
+    <p class="attempts">RF Prediction</p>
+  </div>
+  {% endfor %}
+</div>
+
+<!-- K-Means Cluster -->
+{% if analysis.cluster_info and not analysis.cluster_info.error %}
+<h2 class="section-title">K-Means Student Clusters</h2>
+<div class="table-wrap">
+  <table class="data-table">
+    <thead><tr><th>Student ID</th><th>Cluster Group</th></tr></thead>
+    <tbody>
+      {% for sid, group in analysis.cluster_info.items() %}
+      <tr {% if sid == student_id %}class="highlight-row"{% endif %}>
+        <td>
+          Student #{{ sid }}
+          {% if sid == student_id %}<span class="badge badge-blue">You</span>{% endif %}
+        </td>
+        <td>
+          <span class="badge 
+            {% if group == 'Struggling' %}badge-red
+            {% elif group == 'Average' %}badge-orange
+            {% else %}badge-green{% endif %}">
+            {{ group }}
+          </span>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endif %}
+
+<!-- Charts -->
+{% if analysis.charts %}
+<h2 class="section-title">Performance Charts</h2>
+<div class="charts-grid">
+  {% for chart in analysis.charts %}
+  <div class="chart-card">
+    <img src="{{ url_for('static', filename=chart) }}"
+         alt="Performance chart"
+         class="chart-img" />
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% endif %}
+{% endblock %}
